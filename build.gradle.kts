@@ -9,7 +9,7 @@ plugins {
 
 group = "com.armonia"
 version = "0.1.0-SNAPSHOT"
-java.sourceCompatibility = JavaVersion.VERSION_17
+java.sourceCompatibility = JavaVersion.VERSION_21
 
 repositories {
     mavenCentral()
@@ -26,7 +26,7 @@ dependencies {
 }
 
 tasks.withType<KotlinCompile> {
-    kotlinOptions { jvmTarget = "17" }
+    kotlinOptions { jvmTarget = "21" }
 }
 
 tasks.withType<Test> {

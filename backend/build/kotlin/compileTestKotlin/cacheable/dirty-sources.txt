@@ -1,0 +1,3 @@
+C:\Users\rosio\OneDrive\Desktop\armonia_backend\backend\src\test\kotlin\com\armonia\backend\cycle\CycleCalculatorTests.kt
+C:\Users\rosio\OneDrive\Desktop\armonia_backend\backend\src\test\kotlin\com\armonia\backend\cycle\CycleControllerIntegrationTests.kt
+C:\Users\rosio\OneDrive\Desktop\armonia_backend\backend\src\test\kotlin\com\armonia\backend\cycle\CycleServiceTests.kt

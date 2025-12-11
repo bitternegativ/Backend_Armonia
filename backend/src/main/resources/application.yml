@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: armonia-backend
+  data:
+    mongodb:
+      # Connection String de MongoDB Atlas
+      # Formato: mongodb+srv://user:password@cluster.mongodb.net/database
+      # Variables de entorno: MONGODB_URI (en producción, usar env var por seguridad)
+      # Fallback local: mongodb://localhost:27017/armonia (solo desarrollo)
+      uri: ${MONGODB_URI:mongodb://localhost:27017/armonia}
+  jackson:
+    serialization:
+      # Serializar fechas como ISO-8601 (String) en lugar de timestamps Unix
+      WRITE_DATES_AS_TIMESTAMPS: false
+      # Evitar campos null en respuestas JSON
+      WRITE_NULL_MAP_VALUES: false
+    deserialization:
+      # Permitir desconocer propiedades desconocidas en JSON entrada
+      FAIL_ON_UNKNOWN_PROPERTIES: false
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  error:
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
