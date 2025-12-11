@@ -7,6 +7,7 @@ import com.armonia.backend.cycle.model.FertileWindow
 import com.armonia.backend.cycle.model.UserCyclePrefsDocument
 import com.armonia.backend.cycle.repo.UserCyclePrefsRepository
 import com.armonia.backend.cycle.service.CycleService
+import com.armonia.backend.shared.exception.NotFoundException
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -41,6 +42,7 @@ class CycleControllerIntegrationTests {
     @BeforeEach
     fun setUp() {
         // Reset mocks before each test
+        org.mockito.Mockito.reset(cycleService, prefsRepo)
     }
 
     // ==================== GET /api/cycles ====================
@@ -369,17 +371,15 @@ class CycleControllerIntegrationTests {
     @Test
     fun `deleteCycle should return 404 when period not found`() {
         whenever(cycleService.deletePeriod(any()))
-            .thenThrow(IllegalArgumentException("Period not found"))
+            .thenThrow(NotFoundException("Period not found"))
 
         mockMvc.perform(delete("/api/cycles/${baseDateString}")
             .contentType(MediaType.APPLICATION_JSON))
-            .andExpect(status().isBadRequest)
+            .andExpect(status().isNotFound)
     }
 
     @Test
     fun `deleteCycle should parse date parameter correctly`() {
-        val date = LocalDate.of(2025, 9, 20)
-
         mockMvc.perform(delete("/api/cycles/2025-09-20")
             .contentType(MediaType.APPLICATION_JSON))
             .andExpect(status().isNoContent)
