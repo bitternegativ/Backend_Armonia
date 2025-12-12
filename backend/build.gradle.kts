@@ -12,7 +12,7 @@ buildDir = file("${System.getProperty("java.io.tmpdir")}/armonia_backend_backend
 
 group = "com.armonia"
 version = "0.1.0-SNAPSHOT"
-java.sourceCompatibility = JavaVersion.VERSION_21
+java.sourceCompatibility = JavaVersion.VERSION_17
 
 repositories {
     mavenCentral()
@@ -33,9 +33,14 @@ dependencies {
 }
 
 tasks.withType<KotlinCompile> {
-    kotlinOptions { jvmTarget = "21" }
+    kotlinOptions { jvmTarget = "17" }
 }
 
 tasks.withType<Test> {
     useJUnitPlatform()
+    testLogging {
+        events(org.gradle.api.tasks.testing.logging.TestLogEvent.FAILED, org.gradle.api.tasks.testing.logging.TestLogEvent.PASSED, org.gradle.api.tasks.testing.logging.TestLogEvent.SKIPPED)
+        showStandardStreams = true
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
 }

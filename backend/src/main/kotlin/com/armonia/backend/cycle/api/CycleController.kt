@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity
 import org.springframework.validation.annotation.Validated
 import org.springframework.web.bind.annotation.*
 import java.time.LocalDate
+import jakarta.validation.Valid
 
 @RestController
 @RequestMapping("/api")
@@ -33,7 +34,7 @@ class CycleController(
     @Operation(summary = "Registrar nuevo período", description = "Crea un nuevo registro de inicio de período y recalcula promedios")
     @ApiResponse(responseCode = "201", description = "Período registrado exitosamente")
     @ApiResponse(responseCode = "400", description = "Fecha inválida")
-    fun register(@RequestBody req: PeriodStartRequest): ResponseEntity<Unit> {
+    fun register(@RequestBody @Valid req: PeriodStartRequest): ResponseEntity<Unit> {
         service.registerNewPeriod(req.date)
         return ResponseEntity.status(HttpStatus.CREATED).build()
     }
@@ -102,7 +103,7 @@ class CycleController(
     @ApiResponse(responseCode = "400", description = "Fecha destino ya existe")
     fun updateCycle(
         @PathVariable("date") @Parameter(description = "Fecha actual en formato YYYY-MM-DD", example = "2025-11-01") date: String,
-        @RequestBody req: UpdateCycleRequest
+        @RequestBody @Valid req: UpdateCycleRequest
     ): ResponseEntity<CycleUpdateResponse> {
         val oldDate = LocalDate.parse(date)
         val (oldD, newD) = service.updatePeriod(oldDate, req.newDate)
