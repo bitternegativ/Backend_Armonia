@@ -149,9 +149,9 @@ class CycleControllerIntegrationTests {
         mockMvc.perform(get("/api/cycles/fertile-window")
             .contentType(MediaType.APPLICATION_JSON))
             .andExpect(status().isOk)
-            .andExpect(jsonPath("$.startDate").value(fertile.start.toString()))
-            .andExpect(jsonPath("$.peakDate").value(fertile.peak.toString()))
-            .andExpect(jsonPath("$.endDate").value(fertile.end.toString()))
+            .andExpect(jsonPath("$.start").value(fertile.start.toString()))
+            .andExpect(jsonPath("$.peak").value(fertile.peak.toString()))
+            .andExpect(jsonPath("$.end").value(fertile.end.toString()))
     }
 
     @Test
@@ -335,12 +335,12 @@ class CycleControllerIntegrationTests {
         val request = UpdateCycleRequest(LocalDate.of(2025, 11, 2))
 
         whenever(cycleService.updatePeriod(any(), any()))
-            .thenThrow(IllegalArgumentException("Period not found"))
+            .thenThrow(NotFoundException("Period not found"))
 
         mockMvc.perform(put("/api/cycles/${baseDateString}")
             .contentType(MediaType.APPLICATION_JSON)
             .content(objectMapper.writeValueAsString(request)))
-            .andExpect(status().isBadRequest)
+            .andExpect(status().isNotFound)
     }
 
     @Test
@@ -362,6 +362,7 @@ class CycleControllerIntegrationTests {
     @Test
     fun `deleteCycle should return 204 when period deleted successfully`() {
         val date = LocalDate.of(2025, 11, 1)
+        whenever(cycleService.deletePeriod(any())).thenReturn(Unit)
 
         mockMvc.perform(delete("/api/cycles/${date}")
             .contentType(MediaType.APPLICATION_JSON))
@@ -401,18 +402,12 @@ class CycleControllerIntegrationTests {
         mockMvc.perform(post("/api/cycles")
             .contentType(MediaType.APPLICATION_JSON)
             .content("{}"))
-            .andExpect { result ->
-                // Will either be 400 or 201 depending on validation
-                assert(
-                    result.response.status == 400 ||
-                    result.response.status == 201
-                )
-            }
+            .andExpect(status().isBadRequest)
     }
 
     @Test
     fun `invalid date format should return 400`() {
-        mockMvc.perform(get("/api/cycles/day-of-cycle")
+        mockMvc.perform(get("/api/day-of-cycle")
             .param("date", "invalid-date")
             .contentType(MediaType.APPLICATION_JSON))
             .andExpect(status().isBadRequest)
